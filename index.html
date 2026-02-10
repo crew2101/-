@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobil Ilova - O'zbekiston uchun</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #0066CC;
+            --primary-green: #1EB53A;
+            --primary-red: #CE1126;
+            --gold: #FFD700;
+            --white: #FFFFFF;
+            --light-gray: #F5F5F5;
+            --dark-gray: #333333;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            background-color: var(--white);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #0052A3 100%);
+            color: var(--white);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--white);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .lang-switcher {
+            display: flex;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px;
+            border-radius: 25px;
+        }
+
+        .lang-btn {
+            padding: 8px 20px;
+            border: none;
+            background: transparent;
+            color: var(--white);
+            cursor: pointer;
+            border-radius: 20px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .lang-btn.active {
+            background: var(--white);
+            color: var(--primary-blue);
+        }
+
+        .lang-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .lang-btn.active:hover {
+            background: var(--white);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-green) 100%);
+            color: var(--white);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease;
+        }
+
+        .download-btn {
+            display: inline-block;
+            padding: 20px 50px;
+            background: var(--gold);
+            color: var(--dark-gray);
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 20px;
+            font-weight: bold;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+            border: none;
+            cursor: pointer;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+            background: #FFC700;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Stats Section */
+        .stats {
+            background: var(--light-gray);
+            padding: 60px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: bold;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 18px;
+            color: var(--dark-gray);
+        }
+
+        /* Partners Section */
+        .partners {
+            padding: 60px 0;
+            background: var(--white);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+            color: var(--primary-blue);
+        }
+
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            align-items: center;
+        }
+
+        .partner-logo {
+            background: var(--light-gray);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-blue);
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px var(--shadow);
+        }
+
+        .partner-logo:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px var(--shadow);
+        }
+
+        /* Features Section */
+        .features {
+            background: var(--light-gray);
+            padding: 80px 0;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px var(--shadow);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+
+        .feature-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .feature-title {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: var(--primary-blue);
+        }
+
+        .feature-text {
+            font-size: 16px;
+            color: var(--dark-gray);
+            line-height: 1.8;
+        }
+
+        /* Installation Section */
+        .installation {
+            padding: 80px 0;
+            background: var(--white);
+        }
+
+        .installation-steps {
+            max-width: 800px;
+            margin: 50px auto 0;
+        }
+
+        .step {
+            background: var(--light-gray);
+            padding: 30px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            border-left: 5px solid var(--primary-blue);
+            transition: all 0.3s ease;
+        }
+
+        .step:hover {
+            background: #E8F4FF;
+            transform: translateX(10px);
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: var(--primary-blue);
+            color: var(--white);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            margin-right: 15px;
+            font-size: 20px;
+        }
+
+        .step-content {
+            display: inline-block;
+            vertical-align: middle;
+            width: calc(100% - 60px);
+        }
+
+        .step-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--primary-blue);
+        }
+
+        .step-text {
+            font-size: 16px;
+            color: var(--dark-gray);
+        }
+
+        /* Reviews Section */
+        .reviews {
+            background: var(--light-gray);
+            padding: 80px 0;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .review-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px var(--shadow);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .review-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 24px;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+
+        .review-author {
+            flex: 1;
+        }
+
+        .review-name {
+            font-weight: bold;
+            font-size: 18px;
+            color: var(--dark-gray);
+        }
+
+        .review-stars {
+            color: var(--gold);
+            font-size: 18px;
+        }
+
+        .review-text {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--dark-gray);
+            font-style: italic;
+        }
+
+        /* FAQ Section */
+        .faq {
+            padding: 80px 0;
+            background: var(--white);
+        }
+
+        .faq-list {
+            max-width: 900px;
+            margin: 50px auto 0;
+        }
+
+        .faq-item {
+            background: var(--light-gray);
+            margin-bottom: 20px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px var(--shadow);
+        }
+
+        .faq-question {
+            padding: 25px 30px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--primary-blue);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: #E8F4FF;
+        }
+
+        .faq-question::after {
+            content: '+';
+            font-size: 30px;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-question.active::after {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            padding: 0 30px;
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--dark-gray);
+        }
+
+        .faq-answer.active {
+            max-height: 500px;
+            padding: 0 30px 25px 30px;
+        }
+
+        /* Security Badges */
+        .security-badges {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin: 50px 0;
+        }
+
+        .badge {
+            background: var(--white);
+            padding: 20px 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: bold;
+            color: var(--primary-green);
+            transition: all 0.3s ease;
+        }
+
+        .badge:hover {
+            transform: scale(1.05);
+        }
+
+        .badge-icon {
+            font-size: 30px;
+        }
+
+        /* Developer Section */
+        .developer-section {
+            background: linear-gradient(135deg, #2C3E50 0%, #34495E 100%);
+            padding: 60px 0;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .developer-form {
+            max-width: 500px;
+            margin: 30px auto 0;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        .form-input[type="file"] {
+            background: var(--white);
+            cursor: pointer;
+        }
+
+        .upload-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary-green);
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .upload-btn:hover {
+            background: #17A332;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-gray);
+            color: var(--white);
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            color: var(--gold);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-blue) 100%);
+            padding: 80px 0;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .cta-section h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .download-btn {
+                padding: 15px 35px;
+                font-size: 18px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .header-content {
+                gap: 15px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .stat-number {
+                font-size: 36px;
+            }
+
+            .feature-card {
+                padding: 30px 20px;
+            }
+
+            .cta-section h2 {
+                font-size: 28px;
+            }
+
+            .cta-section p {
+                font-size: 16px;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            color: var(--primary-blue);
+            font-weight: bold;
+        }
+
+        .loading.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">📱</div>
+                    <span data-translate="appName">Mobil Ilova</span>
+                </div>
+                <div class="lang-switcher">
+                    <button class="lang-btn active" data-lang="uz">O'zbekcha</button>
+                    <button class="lang-btn" data-lang="ru">Русский</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1 data-translate="heroTitle">O'zbekiston uchun eng yaxshi mobil ilova!</h1>
+            <p data-translate="heroSubtitle">Tez, xavfsiz va ishonchli. Hoziroq yuklab oling!</p>
+            <a href="app-latest.apk" download class="download-btn" data-translate="downloadBtn">
+                📥 Ilovani yuklab olish
+            </a>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">150K+</div>
+                    <div class="stat-label" data-translate="statInstalls">O'rnatishlar</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">4.8⭐</div>
+                    <div class="stat-label" data-translate="statRating">Reyting</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label" data-translate="statSecurity">Xavfsiz</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label" data-translate="statSupport">Qo'llab-quvvatlash</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Section -->
+    <section class="partners">
+        <div class="container">
+            <h2 class="section-title" data-translate="partnersTitle">Bizning hamkorlarimiz</h2>
+            <div class="partners-grid">
+                <div class="partner-logo">🏦 HUMO</div>
+                <div class="partner-logo">💳 Uzcard</div>
+                <div class="partner-logo">🏛️ Anorbank</div>
+                <div class="partner-logo">🏠 Ipoteka Bank</div>
+                <div class="partner-logo">💰 Kapitalbank</div>
+            </div>
+            <div class="security-badges">
+                <div class="badge">
+                    <span class="badge-icon">🔒</span>
+                    <span data-translate="badgeSSL">SSL himoyalangan</span>
+                </div>
+                <div class="badge">
+                    <span class="badge-icon">✅</span>
+                    <span data-translate="badgeAntivirus">Antivirus tekshiruvidan o'tgan</span>
+                </div>
+                <div class="badge">
+                    <span class="badge-icon">🛡️</span>
+                    <span data-translate="badgeSafe">Xavfsiz yuklab olish</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title" data-translate="featuresTitle">Nega bizni tanlashadi?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3 class="feature-title" data-translate="feature1Title">Tez ishlaydi</h3>
+                    <p class="feature-text" data-translate="feature1Text">Ilova juda tez yuklanadi va ishlaydi. Hech qanday kechikish yo'q!</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔐</div>
+                    <h3 class="feature-title" data-translate="feature2Title">To'liq xavfsiz</h3>
+                    <p class="feature-text" data-translate="feature2Text">Barcha ma'lumotlaringiz shifrlangan va himoyalangan.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💎</div>
+                    <h3 class="feature-title" data-translate="feature3Title">Bepul</h3>
+                    <p class="feature-text" data-translate="feature3Text">Ilova to'liq bepul. Hech qanday yashirin to'lovlar yo'q!</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🤝</div>
+                    <h3 class="feature-title" data-translate="feature4Title">Ishonchli hamkorlar</h3>
+                    <p class="feature-text" data-translate="feature4Text">Humo, Uzcard va boshqa yirik banklar bilan hamkorlik.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3 class="feature-title" data-translate="feature5Title">Qulay interfeys</h3>
+                    <p class="feature-text" data-translate="feature5Text">Oddiy va tushunarli dizayn. Har kim uchun qulay!</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3 class="feature-title" data-translate="feature6Title">O'zbekiston uchun</h3>
+                    <p class="feature-text" data-translate="feature6Text">Maxsus O'zbekiston bozori uchun yaratilgan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Installation Section -->
+    <section class="installation">
+        <div class="container">
+            <h2 class="section-title" data-translate="installTitle">Ilovani qanday o'rnatish kerak?</h2>
+            <div class="installation-steps">
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <div class="step-content">
+                        <div class="step-title" data-translate="step1Title">APK faylni yuklab oling</div>
+                        <div class="step-text" data-translate="step1Text">Yuqoridagi "Ilovani yuklab olish" tugmasini bosing.</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <div class="step-content">
+                        <div class="step-title" data-translate="step2Title">Noma'lum manbalarni yoqing</div>
+                        <div class="step-text" data-translate="step2Text">Sozlamalar → Xavfsizlik → "Noma'lum manbalardan o'rnatishga ruxsat berish"ni yoqing.</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <div class="step-content">
+                        <div class="step-title" data-translate="step3Title">Faylni oching</div>
+                        <div class="step-text" data-translate="step3Text">Yuklab olingan APK faylni toping va oching.</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <div class="step-content">
+                        <div class="step-title" data-translate="step4Title">O'rnatishni tasdiqlang</div>
+                        <div class="step-text" data-translate="step4Text">"O'rnatish" tugmasini bosing va jarayonning tugashini kuting.</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <span class="step-number">5</span>
+                    <div class="step-content">
+                        <div class="step-title" data-translate="step5Title">Ilovani ishga tushiring</div>
+                        <div class="step-text" data-translate="step5Text">O'rnatish tugagach, "Ochish" tugmasini bosing va foydalanishni boshlang!</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews">
+        <div class="container">
+            <h2 class="section-title" data-translate="reviewsTitle">Foydalanuvchilar fikrlari</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">A</div>
+                        <div class="review-author">
+                            <div class="review-name" data-translate="review1Name">Alisher Karimov</div>
+                            <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    <p class="review-text" data-translate="review1Text">Juda zo'r ilova! Tez ishlaydi va qulay. Hamma narsani topish oson. Tavsiya qilaman!</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">N</div>
+                        <div class="review-author">
+                            <div class="review-name" data-translate="review2Name">Nodira Rahimova</div>
+                            <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    <p class="review-text" data-translate="review2Text">Xavfsizlik juda yaxshi. Humo kartam bilan muammosiz ishlamoqda. Rahmat!</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">S</div>
+                        <div class="review-author">
+                            <div class="review-name" data-translate="review3Name">Sardor Toshmatov</div>
+                            <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    <p class="review-text" data-translate="review3Text">Eng yaxshi ilova! O'rnatish juda oson bo'ldi. Interfeys tushunarli va chiroyli.</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">M</div>
+                        <div class="review-author">
+                            <div class="review-name" data-translate="review4Name">Malika Abdullayeva</div>
+                            <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    <p class="review-text" data-translate="review4Text">Qo'llab-quvvatlash xizmati ajoyib! Savollarimga tez javob berishdi. 5 yulduz!</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">J</div>
+                        <div class="review-author">
+                            <div class="review-name" data-translate="review5Name">Javohir Usmonov</div>
+                            <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    <p class="review-text" data-translate="review5Text">Barcha banklar bilan ishlaydi. Juda qulay va ishonchli. Hammaga tavsiya qilaman!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq">
+        <div class="container">
+            <h2 class="section-title" data-translate="faqTitle">Ko'p beriladigan savollar</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question" data-translate="faq1Q">APK yuklab olish xavfsizmi?</div>
+                    <div class="faq-answer" data-translate="faq1A">Ha, to'liq xavfsiz! Bizning APK fayl barcha antivirus tekshiruvlaridan o'tgan va SSL sertifikati bilan himoyalangan. Siz ishonch bilan yuklab olishingiz mumkin.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" data-translate="faq2Q">Ilovani qanday o'rnatish kerak?</div>
+                    <div class="faq-answer" data-translate="faq2A">Juda oddiy! APK faylni yuklab oling, telefoningizda "Noma'lum manbalardan o'rnatishga ruxsat berish"ni yoqing va faylni oching. Batafsil ko'rsatma yuqorida keltirilgan.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" data-translate="faq3Q">Ilova bepulmi?</div>
+                    <div class="faq-answer" data-translate="faq3A">Ha, ilova to'liq bepul! Hech qanday yashirin to'lovlar yoki obuna haqi yo'q. Barcha funksiyalar bepul.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" data-translate="faq4Q">Qaysi banklar bilan ishlaydi?</div>
+                    <div class="faq-answer" data-translate="faq4A">Ilova Humo, Uzcard, Anorbank, Ipoteka Bank, Kapitalbank va boshqa barcha O'zbekiston banklari bilan ishlaydi.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" data-translate="faq5Q">Yangilanishlar qanday amalga oshiriladi?</div>
+                    <div class="faq-answer" data-translate="faq5A">Ilova avtomatik ravishda yangilanishlarni tekshiradi va sizga xabar beradi. Yangi versiyani shu saytdan yuklab olishingiz mumkin.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" data-translate="faq6Q">Muammo bo'lsa kimga murojaat qilish kerak?</div>
+                    <div class="faq-answer" data-translate="faq6A">Bizning qo'llab-quvvatlash xizmati 24/7 ishlaydi. Pastdagi kontaktlar orqali biz bilan bog'lanishingiz mumkin.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 data-translate="ctaTitle">Hoziroq boshlab bering!</h2>
+            <p data-translate="ctaText">150,000+ foydalanuvchiga qo'shiling va eng yaxshi mobil tajribadan bahramand bo'ling!</p>
+            <a href="app-latest.apk" download class="download-btn" data-translate="downloadBtn">
+                📥 Ilovani yuklab olish
+            </a>
+        </div>
+    </section>
+
+    <!-- Developer Section -->
+    <section class="developer-section">
+        <div class="container">
+            <h2 data-translate="devTitle">Dasturchilar uchun</h2>
+            <p data-translate="devSubtitle">Yangi APK versiyasini yuklash</p>
+            <div class="developer-form">
+                <form id="uploadForm">
+                    <div class="form-group">
+                        <label class="form-label" data-translate="devPassword">Parol:</label>
+                        <input type="password" class="form-input" id="devPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-translate="devFile">APK fayl:</label>
+                        <input type="file" class="form-input" id="apkFile" accept=".apk" required>
+                    </div>
+                    <button type="submit" class="upload-btn" data-translate="devUpload">Yuklash</button>
+                </form>
+                <div class="loading" id="uploadLoading" data-translate="devLoading">Yuklanmoqda...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 data-translate="footerAbout">Biz haqimizda</h3>
+                    <p data-translate="footerAboutText">O'zbekiston uchun eng yaxshi va xavfsiz mobil ilova. Ishonch va sifat kafolati.</p>
+                </div>
+                <div class="footer-section">
+                    <h3 data-translate="footerLinks">Foydali havolalar</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" data-translate="footerPrivacy">Maxfiylik siyosati</a></li>
+                        <li><a href="#" data-translate="footerTerms">Foydalanish shartlari</a></li>
+                        <li><a href="#" data-translate="footerSupport">Qo'llab-quvvatlash</a></li>
+                        <li><a href="#" data-translate="footerFaq">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 data-translate="footerContact">Kontaktlar</h3>
+                    <ul class="footer-links">
+                        <li>📧 info@mobilapp.uz</li>
+                        <li>📞 +998 71 123-45-67</li>
+                        <li>📍 Toshkent, O'zbekiston</li>
+                        <li>🕐 24/7 Qo'llab-quvvatlash</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025-2026 <span data-translate="appName">Mobil Ilova</span>. <span data-translate="footerRights">Barcha huquqlar himoyalangan.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Translations object
+        const translations = {
+            uz: {
+                appName: "Mobil Ilova",
+                heroTitle: "O'zbekiston uchun eng yaxshi mobil ilova!",
+                heroSubtitle: "Tez, xavfsiz va ishonchli. Hoziroq yuklab oling!",
+                downloadBtn: "📥 Ilovani yuklab olish",
+                statInstalls: "O'rnatishlar",
+                statRating: "Reyting",
+                statSecurity: "Xavfsiz",
+                statSupport: "Qo'llab-quvvatlash",
+                partnersTitle: "Bizning hamkorlarimiz",
+                badgeSSL: "SSL himoyalangan",
+                badgeAntivirus: "Antivirus tekshiruvidan o'tgan",
+                badgeSafe: "Xavfsiz yuklab olish",
+                featuresTitle: "Nega bizni tanlashadi?",
+                feature1Title: "Tez ishlaydi",
+                feature1Text: "Ilova juda tez yuklanadi va ishlaydi. Hech qanday kechikish yo'q!",
+                feature2Title: "To'liq xavfsiz",
+                feature2Text: "Barcha ma'lumotlaringiz shifrlangan va himoyalangan.",
+                feature3Title: "Bepul",
+                feature3Text: "Ilova to'liq bepul. Hech qanday yashirin to'lovlar yo'q!",
+                feature4Title: "Ishonchli hamkorlar",
+                feature4Text: "Humo, Uzcard va boshqa yirik banklar bilan hamkorlik.",
+                feature5Title: "Qulay interfeys",
+                feature5Text: "Oddiy va tushunarli dizayn. Har kim uchun qulay!",
+                feature6Title: "O'zbekiston uchun",
+                feature6Text: "Maxsus O'zbekiston bozori uchun yaratilgan.",
+                installTitle: "Ilovani qanday o'rnatish kerak?",
+                step1Title: "APK faylni yuklab oling",
+                step1Text: "Yuqoridagi \"Ilovani yuklab olish\" tugmasini bosing.",
+                step2Title: "Noma'lum manbalarni yoqing",
+                step2Text: "Sozlamalar → Xavfsizlik → \"Noma'lum manbalardan o'rnatishga ruxsat berish\"ni yoqing.",
+                step3Title: "Faylni oching",
+                step3Text: "Yuklab olingan APK faylni toping va oching.",
+                step4Title: "O'rnatishni tasdiqlang",
+                step4Text: "\"O'rnatish\" tugmasini bosing va jarayonning tugashini kuting.",
+                step5Title: "Ilovani ishga tushiring",
+                step5Text: "O'rnatish tugagach, \"Ochish\" tugmasini bosing va foydalanishni boshlang!",
+                reviewsTitle: "Foydalanuvchilar fikrlari",
+                review1Name: "Alisher Karimov",
+                review1Text: "Juda zo'r ilova! Tez ishlaydi va qulay. Hamma narsani topish oson. Tavsiya qilaman!",
+                review2Name: "Nodira Rahimova",
+                review2Text: "Xavfsizlik juda yaxshi. Humo kartam bilan muammosiz ishlamoqda. Rahmat!",
+                review3Name: "Sardor Toshmatov",
+                review3Text: "Eng yaxshi ilova! O'rnatish juda oson bo'ldi. Interfeys tushunarli va chiroyli.",
+                review4Name: "Malika Abdullayeva",
+                review4Text: "Qo'llab-quvvatlash xizmati ajoyib! Savollarimga tez javob berishdi. 5 yulduz!",
+                review5Name: "Javohir Usmonov",
+                review5Text: "Barcha banklar bilan ishlaydi. Juda qulay va ishonchli. Hammaga tavsiya qilaman!",
+                faqTitle: "Ko'p beriladigan savollar",
+                faq1Q: "APK yuklab olish xavfsizmi?",
+                faq1A: "Ha, to'liq xavfsiz! Bizning APK fayl barcha antivirus tekshiruvlaridan o'tgan va SSL sertifikati bilan himoyalangan. Siz ishonch bilan yuklab olishingiz mumkin.",
+                faq2Q: "Ilovani qanday o'rnatish kerak?",
+                faq2A: "Juda oddiy! APK faylni yuklab oling, telefoningizda \"Noma'lum manbalardan o'rnatishga ruxsat berish\"ni yoqing va faylni oching. Batafsil ko'rsatma yuqorida keltirilgan.",
+                faq3Q: "Ilova bepulmi?",
+                faq3A: "Ha, ilova to'liq bepul! Hech qanday yashirin to'lovlar yoki obuna haqi yo'q. Barcha funksiyalar bepul.",
+                faq4Q: "Qaysi banklar bilan ishlaydi?",
+                faq4A: "Ilova Humo, Uzcard, Anorbank, Ipoteka Bank, Kapitalbank va boshqa barcha O'zbekiston banklari bilan ishlaydi.",
+                faq5Q: "Yangilanishlar qanday amalga oshiriladi?",
+                faq5A: "Ilova avtomatik ravishda yangilanishlarni tekshiradi va sizga xabar beradi. Yangi versiyani shu saytdan yuklab olishingiz mumkin.",
+                faq6Q: "Muammo bo'lsa kimga murojaat qilish kerak?",
+                faq6A: "Bizning qo'llab-quvvatlash xizmati 24/7 ishlaydi. Pastdagi kontaktlar orqali biz bilan bog'lanishingiz mumkin.",
+                ctaTitle: "Hoziroq boshlab bering!",
+                ctaText: "150,000+ foydalanuvchiga qo'shiling va eng yaxshi mobil tajribadan bahramand bo'ling!",
+                devTitle: "Dasturchilar uchun",
+                devSubtitle: "Yangi APK versiyasini yuklash",
+                devPassword: "Parol:",
+                devFile: "APK fayl:",
+                devUpload: "Yuklash",
+                devLoading: "Yuklanmoqda...",
+                footerAbout: "Biz haqimizda",
+                footerAboutText: "O'zbekiston uchun eng yaxshi va xavfsiz mobil ilova. Ishonch va sifat kafolati.",
+                footerLinks: "Foydali havolalar",
+                footerPrivacy: "Maxfiylik siyosati",
+                footerTerms: "Foydalanish shartlari",
+                footerSupport: "Qo'llab-quvvatlash",
+                footerFaq: "FAQ",
+                footerContact: "Kontaktlar",
+                footerRights: "Barcha huquqlar himoyalangan."
+            },
+            ru: {
+                appName: "Мобильное Приложение",
+                heroTitle: "Лучшее мобильное приложение для Узбекистана!",
+                heroSubtitle: "Быстро, безопасно и надёжно. Скачайте прямо сейчас!",
+                downloadBtn: "📥 Скачать приложение",
+                statInstalls: "Установок",
+                statRating: "Рейтинг",
+                statSecurity: "Безопасно",
+                statSupport: "Поддержка",
+                partnersTitle: "Наши партнёры",
+                badgeSSL: "SSL защищён",
+                badgeAntivirus: "Проверено антивирусом",
+                badgeSafe: "Безопасная загрузка",
+                featuresTitle: "Почему выбирают нас?",
+                feature1Title: "Быстрая работа",
+                feature1Text: "Приложение загружается и работает очень быстро. Никаких задержек!",
+                feature2Title: "Полная безопасность",
+                feature2Text: "Все ваши данные зашифрованы и защищены.",
+                feature3Title: "Бесплатно",
+                feature3Text: "Приложение полностью бесплатное. Никаких скрытых платежей!",
+                feature4Title: "Надёжные партнёры",
+                feature4Text: "Сотрудничество с Humo, Uzcard и другими крупными банками.",
+                feature5Title: "Удобный интерфейс",
+                feature5Text: "Простой и понятный дизайн. Удобно для всех!",
+                feature6Title: "Для Узбекистана",
+                feature6Text: "Специально создано для узбекского рынка.",
+                installTitle: "Как установить приложение?",
+                step1Title: "Скачайте APK файл",
+                step1Text: "Нажмите кнопку \"Скачать приложение\" выше.",
+                step2Title: "Включите неизвестные источники",
+                step2Text: "Настройки → Безопасность → Включите \"Разрешить установку из неизвестных источников\".",
+                step3Title: "Откройте файл",
+                step3Text: "Найдите скачанный APK файл и откройте его.",
+                step4Title: "Подтвердите установку",
+                step4Text: "Нажмите кнопку \"Установить\" и дождитесь завершения процесса.",
+                step5Title: "Запустите приложение",
+                step5Text: "После установки нажмите \"Открыть\" и начните пользоваться!",
+                reviewsTitle: "Отзывы пользователей",
+                review1Name: "Алишер Каримов",
+                review1Text: "Отличное приложение! Работает быстро и удобно. Всё легко найти. Рекомендую!",
+                review2Name: "Надира Рахимова",
+                review2Text: "Безопасность на высоте. С картой Humo работает без проблем. Спасибо!",
+                review3Name: "Сардор Тошматов",
+                review3Text: "Лучшее приложение! Установка была очень простой. Интерфейс понятный и красивый.",
+                review4Name: "Малика Абдуллаева",
+                review4Text: "Служба поддержки отличная! Быстро ответили на мои вопросы. 5 звёзд!",
+                review5Name: "Джавохир Усмонов",
+                review5Text: "Работает со всеми банками. Очень удобно и надёжно. Рекомендую всем!",
+                faqTitle: "Часто задаваемые вопросы",
+                faq1Q: "Безопасно ли скачивать APK?",
+                faq1A: "Да, абсолютно безопасно! Наш APK файл прошёл все антивирусные проверки и защищён SSL сертификатом. Вы можете скачивать с уверенностью.",
+                faq2Q: "Как установить приложение?",
+                faq2A: "Очень просто! Скачайте APK файл, включите на телефоне \"Разрешить установку из неизвестных источников\" и откройте файл. Подробная инструкция приведена выше.",
+                faq3Q: "Приложение бесплатное?",
+                faq3A: "Да, приложение полностью бесплатное! Никаких скрытых платежей или абонентской платы. Все функции бесплатны.",
+                faq4Q: "С какими банками работает?",
+                faq4A: "Приложение работает с Humo, Uzcard, Anorbank, Ipoteka Bank, Kapitalbank и всеми другими банками Узбекистана.",
+                faq5Q: "Как происходят обновления?",
+                faq5A: "Приложение автоматически проверяет обновления и уведомляет вас. Новую версию можно скачать с этого сайта.",
+                faq6Q: "Куда обращаться при проблемах?",
+                faq6A: "Наша служба поддержки работает 24/7. Вы можете связаться с нами через контакты внизу страницы.",
+                ctaTitle: "Начните прямо сейчас!",
+                ctaText: "Присоединяйтесь к 150,000+ пользователям и наслаждайтесь лучшим мобильным опытом!",
+                devTitle: "Для разработчиков",
+                devSubtitle: "Загрузить новую версию APK",
+                devPassword: "Пароль:",
+                devFile: "APK файл:",
+                devUpload: "Загрузить",
+                devLoading: "Загрузка...",
+                footerAbout: "О нас",
+                footerAboutText: "Лучшее и безопасное мобильное приложение для Узбекистана. Гарантия доверия и качества.",
+                footerLinks: "Полезные ссылки",
+                footerPrivacy: "Политика конфиденциальности",
+                footerTerms: "Условия использования",
+                footerSupport: "Поддержка",
+                footerFaq: "FAQ",
+                footerContact: "Контакты",
+                footerRights: "Все права защищены."
+            }
+        };
+
+        // Current language
+        let currentLang = 'uz';
+
+        // Language switcher
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const lang = btn.getAttribute('data-lang');
+                switchLanguage(lang);
+                
+                // Update active button
+                document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+        });
+
+        // Switch language function
+        function switchLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            
+            // Update all translatable elements
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+
+            // Save language preference
+            localStorage.setItem('preferredLanguage', lang);
+        }
+
+        // Detect browser language on load
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('preferredLanguage');
+            const browserLang = navigator.language.toLowerCase();
+            
+            let initialLang = 'uz'; // Default
+            
+            if (savedLang) {
+                initialLang = savedLang;
+            } else if (browserLang.includes('ru')) {
+                initialLang = 'ru';
+            } else if (browserLang.includes('uz')) {
+                initialLang = 'uz';
+            }
+            
+            if (initialLang !== 'uz') {
+                switchLanguage(initialLang);
+                document.querySelectorAll('.lang-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                    if (btn.getAttribute('data-lang') === initialLang) {
+                        btn.classList.add('active');
+                    }
+                });
+            }
+        });
+
+        // FAQ accordion
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const isActive = answer.classList.contains('active');
+                
+                // Close all answers
+                document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('active'));
+                document.querySelectorAll('.faq-question').forEach(q => q.classList.remove('active'));
+                
+                // Open clicked answer if it wasn't active
+                if (!isActive) {
+                    answer.classList.add('active');
+                    question.classList.add('active');
+                }
+            });
+        });
+
+        // Developer form submission
+        document.getElementById('uploadForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const password = document.getElementById('devPassword').value;
+            const file = document.getElementById('apkFile').files[0];
+            const loading = document.getElementById('uploadLoading');
+            
+            // Simple password check (in production, use proper authentication)
+            if (password !== 'admin123') {
+                alert(currentLang === 'uz' ? 'Parol noto\'g\'ri!' : 'Неверный пароль!');
+                return;
+            }
+            
+            if (!file) {
+                alert(currentLang === 'uz' ? 'Iltimos, fayl tanlang!' : 'Пожалуйста, выберите файл!');
+                return;
+            }
+            
+            // Show loading
+            loading.classList.add('active');
+            
+            // Simulate upload (in production, send to server)
+            setTimeout(() => {
+                loading.classList.remove('active');
+                alert(currentLang === 'uz' ? 'Fayl muvaffaqiyatli yuklandi!' : 'Файл успешно загружен!');
+                document.getElementById('uploadForm').reset();
+            }, 2000);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Track download button clicks
+        document.querySelectorAll('.download-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                console.log('Download button clicked');
+                // In production, send analytics event here
+            });
+        });
+    </script>
+</body>
+</html>
